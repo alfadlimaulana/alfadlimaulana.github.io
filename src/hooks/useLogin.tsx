@@ -1,31 +1,28 @@
-import { useState } from "react"
-import { useAuthContext } from "./useAuthContext"
-import axios from "axios"
+import { useMutation } from "@tanstack/react-query";
+import { useAuthContext } from "./useAuthContext";
+import api from "../lib/api";
 
 export const useLogin = () => {
-    const { dispatch } = useAuthContext()
-    const [error, setError] = useState<any>(null)
-    const [loading, setLoading] = useState<boolean>(false)
+    const { dispatch } = useAuthContext();
     
-    const login = async (user: {username: string, password: string}) => {
-        setLoading(true)
-
-        try {
-            const res = await axios.post(`https://portfolio-backend-3svr.onrender.com/api/login`, user, {
+    const mutation = useMutation({
+        mutationFn: async (user: {username: string, password: string}) => {
+            const res = await api.post('/login', user, {
                 headers: {
-                "Content-Type": "application/json"
+                    "Content-Type": "application/json"
                 }
-            })
-
-            localStorage.setItem("user", JSON.stringify(res.data.data))
-            dispatch({type: "LOGIN", payload: res.data.data})
-            
-            setLoading(false);
-        } catch (error: any) {
-            setError(error.response.data.errors)
-            setLoading(false)
+            });
+            return res.data.data;
+        },
+        onSuccess: (data) => {
+            localStorage.setItem("user", JSON.stringify(data));
+            dispatch({type: "LOGIN", payload: data});
         }
-    }
+    });
 
-    return {login, error, loading}
-}
+    return {
+        login: mutation.mutateAsync, 
+        error: mutation.error ? (mutation.error as any).response?.data?.errors : null, 
+        loading: mutation.isPending
+    };
+};

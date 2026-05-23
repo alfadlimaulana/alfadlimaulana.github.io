@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Button } from "../../components/ui/button";
-import { Label } from "../../components/ui/label";
 import { Input } from "../../components/ui/input";
 import { Textarea } from "../../components/ui/textarea";
-import { Badge } from "../../components/ui/badge"
 import {
   Select,
   SelectContent,
@@ -14,8 +12,8 @@ import {
   SelectValue,
 } from "../../components/ui/select"
 
-import { add, format, parse } from "date-fns";
-import { cn } from "../../../lib/utils";
+import { format } from "date-fns";
+import { cn } from "../../lib/utils";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { Calendar } from "../../components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/popover";
@@ -23,11 +21,11 @@ import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/pop
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useFieldArray, useForm } from "react-hook-form";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "../../components/ui/form";
-import axios, { FormSerializerOptions } from 'axios';
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "../../components/ui/form";
+import { useNavigate, useParams } from "react-router-dom";
 import { useAuthContext } from "../../hooks/useAuthContext";
 import { Link } from "react-router-dom";
+import { useCreateProject, useGetProject, useUpdateProject } from "../../hooks/useProjects";
 
 const formSchema = z.object({
   title: z.string().min(2).max(50),
@@ -54,7 +52,11 @@ function AddProject() {
   const navigate = useNavigate()
   const params = useParams()
   const addMode = !(params.id)
-  const {state, dispatch} = useAuthContext()
+  const {state} = useAuthContext()
+
+  const { data: projectData, isLoading: isFetching } = useGetProject(params.id);
+  const createMutation = useCreateProject();
+  const updateMutation = useUpdateProject(params.id);
 
   const form = useForm<Portfolio>({
     resolver: zodResolver(formSchema),
@@ -85,110 +87,76 @@ function AddProject() {
   })
 
   useEffect(() => {
-    if(params.id && state.user) {
-      const getData = async () => {
-        try {
-          const res = await axios.get(`https://portfolio-backend-3svr.onrender.com/api/projects/${params.id}`);
-          // const res = await axios.get(`http://127.0.0.1:3000/api/projects/${params.id}`);
-          const {_id, __v, createdAt, updatedAt, ...rest} = res.data.data
-          rest.techStack = rest.techStack.map((item: {tech:string}) => ({tech: item.tech}))
-          rest.jobDesc = rest.jobDesc.map((item: {desc:string}) => ({desc: item.desc}))
-          rest.startDate = new Date(rest.startDate)
-          rest.endDate = rest.endDate? new Date(rest.endDate) : null
-          rest.link?._id && delete rest.link._id
-          
-          const project:Portfolio = rest
-          Object.keys(project).forEach((item) => {
-            const key = item as keyof typeof project
-            form.setValue(key, rest[key])
-          });
-        } catch (error) {
-          console.log(error)
-        }
-      }
-  
-      if (state.user) {
-        getData()
-      } else {
-        navigate("/login")
-      }
+    if (projectData) {
+      const { _id, __v, createdAt, updatedAt, ...rest } = projectData as any;
+      const formattedData = {
+        ...rest,
+        techStack: rest.techStack.map((item: { tech: string }) => ({ tech: item.tech })),
+        jobDesc: rest.jobDesc.map((item: { desc: string }) => ({ desc: item.desc })),
+        startDate: new Date(rest.startDate),
+        endDate: rest.endDate ? new Date(rest.endDate) : null,
+      };
+      if (formattedData.link?._id) delete formattedData.link._id;
+      
+      Object.keys(formattedData).forEach((key) => {
+        form.setValue(key as any, formattedData[key]);
+      });
     }
-  }, [params.id])
+  }, [projectData, form]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    if (!state.user) {
-      return
+    if (!state.user) return;
+
+    const formData = new FormData()
+    const {images, ...rest} = values
+    
+    if (images instanceof FileList) {
+      for (let i = 0; i < images.length; i++) {
+        formData.append("images", images[i])
+      }
     }
 
-    try {
-      const formData = new FormData()
-      const {images, ...rest} = values
-      
-      if (images instanceof FileList) {
-        for (let i = 0; i < images.length; i++) {
-          formData.append("images", images[i])
-        }
-      }
-  
-      Object.keys(rest).forEach((key) => {
-        const element = rest[key as keyof typeof rest]
-        if (element != null && typeof element === "object" && !Array.isArray(element)) {
-          if (element instanceof Date) {
-            formData.append(`${key}`, element? element.toISOString() : '')
-          } else {
-            Object.keys(element).forEach((elementKey) => {
-              const value = element[elementKey as keyof typeof element]
-              formData.append(`${key}[${elementKey}]`,  value ? value : '')
-            })
-          }
-        } else if (Array.isArray(element)) {
-          element.forEach((item, index) => {
-            Object.keys(item).forEach((elementKey) => {
-              formData.append(`${key}[${index}][${elementKey}]`, element[index][elementKey as keyof typeof item])
-            })
-          })
+    Object.keys(rest).forEach((key) => {
+      const element = rest[key as keyof typeof rest]
+      if (element != null && typeof element === "object" && !Array.isArray(element)) {
+        if (element instanceof Date) {
+          formData.append(`${key}`, element? element.toISOString() : '')
         } else {
-          if (element) {
-            formData.append(`${key}`, element)
-          }
+          Object.keys(element).forEach((elementKey) => {
+            const value = element[elementKey as keyof typeof element]
+            formData.append(`${key}[${elementKey}]`,  value ? value : '')
+          })
         }
-      })
-
-      if (addMode) {
-        if(!state.user) {
-          return
-        }
-
-        // const res = await axios.post(`https://portfolio-backend-3svr.onrender.com/api/projects`, formData, {
-        const res = await axios.post(`http://127.0.0.1:3000/api/projects`, formData, {
-          headers: {
-            "Authorization": `Bearer ${state.user.token}`
-          }
+      } else if (Array.isArray(element)) {
+        element.forEach((item, index) => {
+          Object.keys(item).forEach((elementKey) => {
+            formData.append(`${key}[${index}][${elementKey}]`, element[index][elementKey as keyof typeof item])
+          })
         })
-        if (res.data.data) {
-          navigate("/admin")
-        }
       } else {
-        // const res = await axios.patch(`https://portfolio-backend-3svr.onrender.com/api/projects/${params.id}`, formData, {
-        const res = await axios.patch(`http://127.0.0.1:3000/api/projects/${params.id}`, formData, {
-          headers: {
-            "Authorization": `Bearer ${state.user.token}`
-          }
-        })
-
-        if (res.data.data) {
-          navigate("/admin")
+        if (element) {
+          formData.append(`${key}`, element)
         }
       }
-    }catch (err) {
-      console.log(err)
+    })
+
+    if (addMode) {
+      createMutation.mutate(formData, {
+        onSuccess: () => navigate("/admin")
+      });
+    } else {
+      updateMutation.mutate(formData, {
+        onSuccess: () => navigate("/admin")
+      });
     }
   }
+
+  if (isFetching) return <div className="p-10">Loading project data...</div>;
 
   return (
     <div className="mx-auto max-w-screen-2xl p-4 md:p-6 2xl:p-10">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="text-2xl font-bold">Tambahkan Project</h2>
+        <h2 className="text-2xl font-bold">{addMode ? "Tambahkan" : "Edit"} Project</h2>
 
         <nav>
           <ol className="flex items-center gap-2">
@@ -197,7 +165,7 @@ function AddProject() {
                 Dashboard /
               </Link>
             </li>
-            <li className="font-medium text-primary">Add Project</li>
+            <li className="font-medium text-primary">{addMode ? "Add" : "Edit"} Project</li>
           </ol>
         </nav>
       </div>
@@ -406,7 +374,7 @@ function AddProject() {
                             name={`techStack.${index}.tech`}
                             render={({ field }) => (
                               <FormItem className="w-full">
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <Select onValueChange={field.onChange} value={field.value}>
                                   <FormControl>
                                     <SelectTrigger className={`text-white bg-transparent ring-0 ring-offset-0 focus:ring-offset-1 focus:ring-brand-yellow h-full w-full ${(index > 0) && "rounded-r-none border-r-0"}`}>
                                       <SelectValue placeholder="Pilih teknologi yang digunakan" />
@@ -452,7 +420,7 @@ function AddProject() {
                   </Button>
                 </div>
 
-                <Button type="submit" variant="default" className="w-full py-6 mt-8">
+                <Button type="submit" variant="default" className="w-full py-6 mt-8" disabled={createMutation.isPending || updateMutation.isPending}>
                   {addMode? "Add": "Edit"} Project
                 </Button>
               </div>

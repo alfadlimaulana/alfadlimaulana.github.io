@@ -1,5 +1,5 @@
 import { Globe, GithubLogo } from "@phosphor-icons/react";
-import { Project } from "../../context/ProjectContext";
+import { Project } from "../../types/project";
 import { format } from "date-fns";
 
 const getTechStack = (props: string): string => {
