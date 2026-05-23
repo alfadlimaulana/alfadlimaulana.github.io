@@ -18,9 +18,10 @@ export const useGetProject = (id: string | undefined) => {
   return useQuery({
     queryKey: ["projects", id],
     queryFn: async () => {
-      if (!id) return null;
+      if (!id) return undefined;
+
       const res = await api.get(`/projects/${id}`);
-      return res.data.data as Project;
+      return res.data as Project;
     },
     enabled: !!id,
   });

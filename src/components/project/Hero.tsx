@@ -2,9 +2,10 @@ import { Options, Splide, SplideSlide } from "@splidejs/react-splide";
 import "@splidejs/react-splide/css";
 import FsLightbox from "fslightbox-react";
 import { useRef, useState } from "react";
+import { ProjectImage } from "../../types/project";
 
 export interface Props {
-  images?: string[];
+  images?: ProjectImage[];
 }
 
 const Hero = (props: Props) => {
@@ -53,26 +54,37 @@ const Hero = (props: Props) => {
         {props.images?.map((image, index) => {
           return (
             <SplideSlide key={index} onClick={() => setToggler(!toggler)}>
-              <img src={`https://portfolio-backend-3svr.onrender.com/${image}`} alt={`project img ${index}`} className="object-cover object-center w-full h-full rounded-lg" />
+              <img
+                src={image.url}
+                alt={`project img ${index}`}
+                className="object-cover object-center w-full h-full rounded-lg"
+              />
             </SplideSlide>
           );
         })}
       </Splide>
 
       <Splide options={thumbOptions} className="max-lg:hidden">
-        { props.images?.map((thumbnail, index) => (
+        {props.images?.map((thumbnail, index) => (
           <SplideSlide key={index}>
-            <button onClick={() => handleThumbs(index)} className="w-full h-full ">
-              <img src={`https://portfolio-backend-3svr.onrender.com/${thumbnail}`} alt={`thumbnail img ${index}`} className="object-cover w-full h-full rounded-lg cursor-ceobject-center-pointer object" />
+            <button
+              onClick={() => handleThumbs(index)}
+              className="w-full h-full "
+            >
+              <img
+                src={thumbnail.url}
+                alt={`thumbnail img ${index}`}
+                className="object-cover w-full h-full rounded-lg cursor-ceobject-center-pointer object"
+              />
             </button>
           </SplideSlide>
-        )) }
+        ))}
       </Splide>
 
       <FsLightbox
         toggler={toggler}
-        sources={props.images?.map((image, index) => {
-          return `https://portfolio-backend-3svr.onrender.com/${image}`;
+        sources={props.images?.map((image) => {
+          return image.url;
         })}
       />
     </div>

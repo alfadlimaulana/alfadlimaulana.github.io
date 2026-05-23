@@ -1,8 +1,15 @@
-interface ProjectImage {
+export interface ProjectImage {
   id: string;
   url: string;
-  order: number;
+  order: number | null;
   projectId: string;
+  createdAt: string | Date;
+}
+
+export interface TechStack {
+  id: string;
+  name: string;
+  image: string | null;
   createdAt: string | Date;
 }
 
@@ -10,18 +17,12 @@ export interface Project {
   id: string;
   title: string;
   position: string;
-  startDate: string | Date;
-  endDate?: string | Date;
-  desc?: string;
-  jobDesc?: {
-    desc?: string;
-  }[];
+  startDate: string;
+  endDate: string | null;
+  desc: string | null;
+  jobDescs: string[];
   images?: ProjectImage[];
-  link?: {
-    github?: string;
-    live?: string;
-  };
-  techStack?: {
-    tech?: string;
-  }[];
+  sourceCode: string | null;
+  liveUrl: string | null;
+  techStacks?: TechStack[];
 }

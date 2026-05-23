@@ -22,7 +22,7 @@ const ProjectDetail = () => {
 
   return (
     <div className="container flex flex-col justify-center min-h-screen gap-4 py-8 sm:pt-24">
-      <Hero images={project?.images as string[]} />
+      <Hero images={project?.images} />
       <Description {...project} />
     </div>
   );
