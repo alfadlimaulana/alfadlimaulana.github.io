@@ -3,12 +3,12 @@ import Hero from "../components/project/Hero";
 import { Description } from "../components/project/Description";
 import { useParams } from "react-router-dom";
 import { Skeleton } from "../components/ui/skeleton";
-import { useGetProject } from "../hooks/useProjects";
 import { ImageOff } from "lucide-react";
+import { useGetProjectById } from "../hooks/queries/project/useGetProjectById";
 
 const ProjectDetail = () => {
   const params = useParams();
-  const { data: project, isLoading } = useGetProject(params.id);
+  const { data: project, isLoading } = useGetProjectById(params.id);
 
   if (isLoading) {
     return (

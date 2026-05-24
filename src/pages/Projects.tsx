@@ -1,6 +1,6 @@
-import { useGetProjects } from "../hooks/useProjects";
 import { ProjectCard } from "../components/SelectedProjects";
 import { Skeleton } from "../components/ui/skeleton";
+import { useGetProjects } from "../hooks/queries/project/useGetProjects";
 
 function Projects() {
   const { data: projects, isLoading } = useGetProjects();

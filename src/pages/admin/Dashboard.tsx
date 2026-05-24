@@ -1,6 +1,6 @@
 import { DataTable } from "../../components/DataTable";
 import { columns } from "../../components/projects/columns";
-import { useGetProjects } from "../../hooks/useProjects";
+import { useGetProjects } from "../../hooks/queries/project/useGetProjects";
 
 function Dashboard() {
   const { data: projects, isLoading } = useGetProjects();

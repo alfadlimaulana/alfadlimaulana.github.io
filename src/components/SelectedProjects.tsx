@@ -3,8 +3,8 @@ import { Key, useMemo } from "react";
 import { Project } from "../types/project";
 import { Skeleton } from "./ui/skeleton";
 import { buttonVariants } from "./ui/button";
-import { useGetProjects } from "../hooks/useProjects";
 import { ImageOff } from "lucide-react";
+import { useGetProjects } from "../hooks/queries/project/useGetProjects";
 
 interface ProjectCardProps {
   project: Project;
