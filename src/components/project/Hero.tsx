@@ -84,8 +84,10 @@ const Hero = (props: Props) => {
       <FsLightbox
         toggler={toggler}
         sources={props.images?.map((image) => {
+          console.log(image.url);
           return image.url;
         })}
+        type="image"
       />
     </div>
   );
