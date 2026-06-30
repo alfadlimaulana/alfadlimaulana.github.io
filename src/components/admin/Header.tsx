@@ -1,9 +1,13 @@
 import { useState } from "react";
-import { useLogout } from "../../hooks/useLogout";
+import { useLogout } from "../../hooks/queries/auth/useLogout";
 
 function Header() {
   const [open, setOpen] = useState<boolean>(false);
   const { logout } = useLogout();
+
+  async function onLogout() {
+    await logout();
+  }
 
   return (
     <header className="sticky top-0 flex w-full bg-black z-999 drop-shadow-1 dark:bg-boxdark dark:drop-shadow-none">
@@ -99,7 +103,7 @@ function Header() {
               className={`${!open && "hidden"} absolute right-0 mt-4 w-62.5 flex-col rounded-sm border border-stroke bg-brand-blue shadow-default`}
             >
               <button
-                onClick={logout}
+                onClick={onLogout}
                 className="flex items-center gap-3.5 px-6 py-4 text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base"
               >
                 <svg

@@ -8,11 +8,8 @@ import Projects from "./pages/Projects";
 import AdminLayout from "./pages/admin/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
 import AddProject from "./pages/admin/AddProject";
-import { useAuthContext } from "./hooks/useAuthContext";
 
 function App() {
-  const { state, dispatch } = useAuthContext();
-
   return (
     <BrowserRouter>
       <Routes>
@@ -24,18 +21,9 @@ function App() {
           <Route path="*" element={<ErrorPage />} />
         </Route>
         <Route path="/admin/" element={<AdminLayout />}>
-          <Route
-            index
-            element={state.user ? <Dashboard /> : <Navigate to={"/login"} />}
-          />
-          <Route
-            path="add"
-            element={state.user ? <AddProject /> : <Navigate to={"/login"} />}
-          />
-          <Route
-            path="edit/:id"
-            element={state.user ? <AddProject /> : <Navigate to={"/login"} />}
-          />
+          <Route index element={<Dashboard />} />
+          <Route path="add" element={<AddProject />} />
+          <Route path="edit/:id" element={<AddProject />} />
         </Route>
       </Routes>
     </BrowserRouter>

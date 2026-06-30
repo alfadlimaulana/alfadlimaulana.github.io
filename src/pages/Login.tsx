@@ -14,11 +14,10 @@ import { Input } from "../components/ui/input";
 import { AlertCircle } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "../components/ui/alert";
-import { useLogin } from "../hooks/useLogin";
-import { useNavigate } from "react-router-dom";
+import { useLogin } from "../hooks/queries/auth/useLogin";
 
 const formSchema = z.object({
-  username: z.string().min(6),
+  email: z.string().min(6),
   password: z.string().min(6),
 });
 
@@ -26,19 +25,17 @@ type UserForm = z.infer<typeof formSchema>;
 
 function Login() {
   const { login, error, loading } = useLogin();
-  const navigate = useNavigate();
 
   const form = useForm<UserForm>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      username: "",
+      email: "",
       password: "",
     },
   });
 
   async function onSubmit(values: UserForm) {
     await login(values);
-    navigate("/admin/");
   }
 
   return (
@@ -69,13 +66,13 @@ function Login() {
                   <form onSubmit={form.handleSubmit(onSubmit)}>
                     <FormField
                       control={form.control}
-                      name="username"
+                      name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Username</FormLabel>
+                          <FormLabel>Email</FormLabel>
                           <FormControl>
                             <Input
-                              placeholder="Masukkan username"
+                              placeholder="Masukkan email"
                               className="text-white bg-transparent focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
                               {...field}
                             />

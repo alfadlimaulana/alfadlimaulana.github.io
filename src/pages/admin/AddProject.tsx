@@ -34,7 +34,6 @@ import {
   FormMessage,
 } from "../../components/ui/form";
 import { useNavigate, useParams } from "react-router-dom";
-import { useAuthContext } from "../../hooks/useAuthContext";
 import { Link } from "react-router-dom";
 import { useGetProjectById } from "../../hooks/queries/project/useGetProjectById";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -72,7 +71,6 @@ function AddProject() {
   const navigate = useNavigate();
   const params = useParams();
   const addMode = !params.id;
-  const { state } = useAuthContext();
 
   const queryClient = useQueryClient();
 
@@ -160,8 +158,6 @@ function AddProject() {
   }, [projectData, form]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    if (!state.user) return;
-
     const formData = new FormData();
     const { images, ...rest } = values;
 

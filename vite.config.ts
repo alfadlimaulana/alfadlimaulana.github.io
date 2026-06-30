@@ -8,12 +8,12 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "http://10.0.0.1:59000", // Your backend
+        target: "http://localhost:3000", // Your backend
         changeOrigin: true,
         secure: false,
       },
       "/public": {
-        target: "http://10.0.0.1:59000", // Your backend
+        target: "http://localhost:3000", // Your backend
         changeOrigin: true,
         secure: false,
       },
