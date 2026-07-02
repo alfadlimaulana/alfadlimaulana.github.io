@@ -9,13 +9,16 @@ export default defineConfig({
     proxy: {
       "/api": {
         target: "http://localhost:3000", // Your backend
+        // target: "https://alfadli.profl.id",
         changeOrigin: true,
         secure: false,
       },
       "/public": {
-        target: "http://localhost:3000", // Your backend
+        target: "http://localhost:59002", // Your backend
+        // target: "https://alfadli.profl.id",
         changeOrigin: true,
         secure: false,
+        rewrite: (path) => path.replace(/^\/public/, ""),
       },
     },
   },

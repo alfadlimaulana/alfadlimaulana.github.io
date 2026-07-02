@@ -7,7 +7,7 @@ import ProjectDetail from "./pages/ProjectDetail";
 import Projects from "./pages/Projects";
 import AdminLayout from "./pages/admin/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
-import AddProject from "./pages/admin/AddProject";
+import EditProject from "./pages/admin/EditProject";
 
 function App() {
   return (
@@ -22,8 +22,7 @@ function App() {
         </Route>
         <Route path="/admin/" element={<AdminLayout />}>
           <Route index element={<Dashboard />} />
-          <Route path="add" element={<AddProject />} />
-          <Route path="edit/:id" element={<AddProject />} />
+          <Route path="edit/:id" element={<EditProject />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -6,6 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 import { Button, buttonVariants } from "./ui/button";
 import { Input } from "./ui/input";
 import { Link } from "react-router-dom";
+import { AddProjectModal } from "./admin/AddProjectModal";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -34,7 +35,7 @@ export function DataTable<TData, TValue>({ columns, data }: DataTableProps<TData
   return (
     <div>
       <div className="flex justify-end">
-        <Link to={'/admin/add'} className={buttonVariants({ variant: "default" })}>Add Project</Link>
+        <AddProjectModal />
       </div>
       <div className="flex items-center py-4">
         <Input placeholder="Filter title..." value={(table.getColumn("title")?.getFilterValue() as string) ?? ""} onChange={(event) => table.getColumn("title")?.setFilterValue(event.target.value)} className="w-full text-black" />
