@@ -6,8 +6,9 @@ import Login from "./pages/Login";
 import ProjectDetail from "./pages/ProjectDetail";
 import Projects from "./pages/Projects";
 import AdminLayout from "./pages/admin/AdminLayout";
-import Dashboard from "./pages/admin/Dashboard";
-import EditProject from "./pages/admin/EditProject";
+import ProjectsPage from "./pages/admin/projects/ProjectsPage";
+import EditProject from "./pages/admin/projects/EditProject";
+import TechStacksPage from "./pages/admin/techStacks/TechStacksPage";
 
 function App() {
   return (
@@ -20,9 +21,12 @@ function App() {
           <Route path="project/:id" element={<ProjectDetail />} />
           <Route path="*" element={<ErrorPage />} />
         </Route>
-        <Route path="/admin/" element={<AdminLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="edit/:id" element={<EditProject />} />
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Navigate to="projects" replace />} />
+
+          <Route path="projects" element={<ProjectsPage />} />
+          <Route path="projects/edit/:id" element={<EditProject />} />
+          <Route path="tech-stacks" element={<TechStacksPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

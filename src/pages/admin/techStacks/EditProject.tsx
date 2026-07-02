@@ -1,26 +1,26 @@
 "use client";
 
 import { useEffect } from "react";
-import { Button } from "../../components/ui/button";
-import { Input } from "../../components/ui/input";
-import { Textarea } from "../../components/ui/textarea";
+import { Button } from "../../../components/ui/button";
+import { Input } from "../../../components/ui/input";
+import { Textarea } from "../../../components/ui/textarea";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../components/ui/select";
+} from "../../../components/ui/select";
 
 import { format } from "date-fns";
-import { cn } from "../../lib/utils";
+import { cn } from "../../../lib/utils";
 import { Calendar as CalendarIcon } from "lucide-react";
-import { Calendar } from "../../components/ui/calendar";
+import { Calendar } from "../../../components/ui/calendar";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "../../components/ui/popover";
+} from "../../../components/ui/popover";
 
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -32,19 +32,19 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "../../components/ui/form";
+} from "../../../components/ui/form";
 import { useNavigate, useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
-import { useGetProjectById } from "../../hooks/queries/project/useGetProjectById";
+import { useGetProjectById } from "../../../hooks/queries/project/useGetProjectById";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import api from "../../lib/api";
+import api from "../../../lib/api";
 import {
   EditImageGallery,
   ImageGalleryState,
-} from "../../components/admin/EditImageGallery";
+} from "../../../components/admin/projects/EditImageGallery";
 import { useRef } from "react";
-import { useGetTechStack } from "../../hooks/queries/tech-stack/useGetTechStack";
-import { TechStack } from "../../types/project";
+import { useGetTechStack } from "../../../hooks/queries/tech-stack/useGetTechStack";
+import { TechStack } from "../../../types/project";
 
 const formSchema = z.object({
   title: z.string().min(2).max(50),

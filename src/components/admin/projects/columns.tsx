@@ -1,9 +1,9 @@
 import { ColumnDef } from "@tanstack/react-table";
 import { differenceInMonths } from "date-fns";
 import { ArrowUpDown } from "lucide-react";
-import { Button } from "../ui/button";
-import { Project } from "../../types/project";
-import ProjectActions from "../admin/projects/ProjectActions";
+import { Button } from "@/components/ui/button";
+import { Project } from "@/types/project";
+import ProjectActions from "@/components/admin/projects/ProjectActions";
 
 export const columns: ColumnDef<Project>[] = [
   {

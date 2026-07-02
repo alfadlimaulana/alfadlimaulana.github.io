@@ -2,7 +2,17 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Project } from "../../../types/project";
 import api from "../../../lib/api";
 import { Link } from "react-router-dom";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "../../ui/alert-dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "../../ui/alert-dialog";
 
 export default function ProjectActions({ project }: { project: Project }) {
   const queryClient = useQueryClient();
@@ -27,7 +37,7 @@ export default function ProjectActions({ project }: { project: Project }) {
 
   return (
     <div className="flex gap-2">
-      <Link to={`/admin/edit/${project.id}`}>Edit</Link>
+      <Link to={`./edit/${project.id}`}>Edit</Link>
 
       <AlertDialog>
         <AlertDialogTrigger>

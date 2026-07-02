@@ -7,13 +7,24 @@ import { useNavigate } from "react-router-dom";
 import { format } from "date-fns";
 import { Calendar as CalendarIcon, X } from "lucide-react";
 
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
-import { Calendar } from "../ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "../ui/form";
-import { cn } from "../../lib/utils";
-import api from "../../lib/api";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { cn } from "@/lib/utils";
+import api from "@/lib/api";
 
 const formSchema = z.object({
   title: z.string().min(2, "Title must be at least 2 characters").max(50),
@@ -48,7 +59,7 @@ export function AddProjectModal() {
         startDate: values.startDate.toISOString(),
         endDate: values.endDate ? values.endDate.toISOString() : null,
       };
-      
+
       const res = await api.post("/projects", payload);
       return res.data;
     },
@@ -57,7 +68,7 @@ export function AddProjectModal() {
       setIsOpen(false);
       form.reset();
       // Redirect to the edit page to complete adding images & descriptions
-      navigate(`/admin/edit/${data.id}`);
+      navigate(`/admin/projects/edit/${data.id}`);
     },
   });
 
@@ -76,17 +87,20 @@ export function AddProjectModal() {
           <div className="bg-[#1a222c] w-full max-w-lg rounded-md border border-stroke shadow-lg flex flex-col max-h-[90vh]">
             <div className="flex justify-between items-center p-6 border-b border-stroke">
               <h2 className="text-xl font-bold text-white">Add New Project</h2>
-              <button 
+              <button
                 onClick={() => setIsOpen(false)}
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            
+
             <div className="p-6 overflow-y-auto">
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <form
+                  onSubmit={form.handleSubmit(onSubmit)}
+                  className="space-y-6"
+                >
                   <FormField
                     control={form.control}
                     name="title"
@@ -137,15 +151,22 @@ export function AddProjectModal() {
                                   variant={"default"}
                                   className={cn(
                                     "w-full pl-3 text-left font-normal",
-                                    !field.value && "text-gray-700"
+                                    !field.value && "text-gray-700",
                                   )}
                                 >
-                                  {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
+                                  {field.value ? (
+                                    format(field.value, "PPP")
+                                  ) : (
+                                    <span>Pick a date</span>
+                                  )}
                                   <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                                 </Button>
                               </FormControl>
                             </PopoverTrigger>
-                            <PopoverContent className="w-auto p-0 z-[60]" align="start">
+                            <PopoverContent
+                              className="w-auto p-0 z-[60]"
+                              align="start"
+                            >
                               <Calendar
                                 mode="single"
                                 selected={field.value}
@@ -172,15 +193,22 @@ export function AddProjectModal() {
                                   variant={"default"}
                                   className={cn(
                                     "w-full pl-3 text-left font-normal",
-                                    !field.value && "text-gray-700"
+                                    !field.value && "text-gray-700",
                                   )}
                                 >
-                                  {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
+                                  {field.value ? (
+                                    format(field.value, "PPP")
+                                  ) : (
+                                    <span>Pick a date</span>
+                                  )}
                                   <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                                 </Button>
                               </FormControl>
                             </PopoverTrigger>
-                            <PopoverContent className="w-auto p-0 z-[60]" align="start">
+                            <PopoverContent
+                              className="w-auto p-0 z-[60]"
+                              align="start"
+                            >
                               <Calendar
                                 mode="single"
                                 selected={field.value ?? undefined}
@@ -196,9 +224,9 @@ export function AddProjectModal() {
                   </div>
 
                   <div className="pt-4 flex justify-end gap-3">
-                    <Button 
-                      type="button" 
-                      variant="outline" 
+                    <Button
+                      type="button"
+                      variant="outline"
                       onClick={() => setIsOpen(false)}
                       className="border-stroke bg-transparent hover:bg-brand-grey text-white"
                     >
@@ -209,7 +237,9 @@ export function AddProjectModal() {
                       variant="default"
                       disabled={createMutation.isPending}
                     >
-                      {createMutation.isPending ? "Creating..." : "Create Project"}
+                      {createMutation.isPending
+                        ? "Creating..."
+                        : "Create Project"}
                     </Button>
                   </div>
                 </form>
