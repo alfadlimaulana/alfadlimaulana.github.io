@@ -5,6 +5,7 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import "../index.css";
 import { Outlet, useLocation } from "react-router-dom";
+import ChatWidget from "@/components/chat/ChatWidget";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -27,6 +28,7 @@ function App() {
       <Nav />
       <Outlet />
       <Footer />
+      <ChatWidget />
     </div>
   );
 }
