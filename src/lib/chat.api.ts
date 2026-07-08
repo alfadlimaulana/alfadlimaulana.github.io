@@ -32,7 +32,8 @@ export async function streamChat(
   });
 
   if (!response.ok) {
-    throw new Error("Failed to stream");
+    const error = await response.json();
+    throw new Error(error.message || "Failed to stream");
   }
 
   if (!response.body) {

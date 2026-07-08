@@ -31,17 +31,17 @@ export function ImagePicker({
 
   return (
     <div className={className}>
-      <label className="group relative flex aspect-square w-40 cursor-pointer items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-stroke transition hover:border-brand-yellow">
+      <label className="group relative flex aspect-square w-40 cursor-pointer items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-brand-white/15 transition hover:border-brand-yellow">
         {preview ? (
           <img src={preview} alt="" className="h-full w-full object-cover" />
         ) : (
-          <div className="flex flex-col items-center gap-2 text-gray-400">
+          <div className="flex flex-col items-center gap-2 text-brand-white/40">
             <Camera className="h-8 w-8" />
             <span className="text-xs">Upload Image</span>
           </div>
         )}
 
-        <div className="absolute inset-0 bg-black/0 transition group-hover:bg-black/30" />
+        <div className="absolute inset-0 bg-brand-blue/0 transition group-hover:bg-brand-blue/40" />
 
         <input
           hidden
@@ -52,15 +52,13 @@ export function ImagePicker({
       </label>
 
       {preview && (
-        <Button
+        <button
           type="button"
-          variant="destructive"
-          size="icon"
-          className="mt-2"
           onClick={() => onChange(undefined)}
+          className="mt-2 grid h-8 w-8 place-items-center rounded-full border border-red-500/40 text-red-300 transition-colors hover:bg-red-500/10 hover:text-red-200"
         >
           <X className="h-4 w-4" />
-        </Button>
+        </button>
       )}
     </div>
   );

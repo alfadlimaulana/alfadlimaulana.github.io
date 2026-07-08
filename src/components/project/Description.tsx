@@ -2,84 +2,110 @@ import { Globe, GithubLogo } from "@phosphor-icons/react";
 import { Project } from "../../types/project";
 import { format } from "date-fns";
 
-export const Description = (props: Project) => {
+interface DescriptionProps {
+  project: Project;
+}
+
+export const Description = ({ project }: DescriptionProps) => {
   return (
-    <div>
-      <section className="flex gap-4 max-sm:flex-col sm:items-center sm:justify-between">
-        <div>
-          <span>
-            {format(new Date(props.startDate), "MMM yyyy")} -{" "}
-            {props.endDate
-              ? format(new Date(props.endDate), "MMM yyyy")
-              : "Present"}
-          </span>
-          <h1 className="text-4xl md:text-5xl text-brand-yellow md:mb-1">
-            {props.title}
-          </h1>
-          <h2 className="text-xl font-light md:text-2xl">{props.position}</h2>
-        </div>
-        <div className="flex gap-2">
-          {props.sourceCode && (
-            <a
-              data-aos="fade-up"
-              data-aos-duration="2500"
-              href={props.sourceCode}
-              target="_blank"
-              className="sosmed md:!w-14"
-            >
-              <GithubLogo weight="bold" className="!text-2xl sosmed-icon" />
-            </a>
+    <div className="grid gap-12 lg:grid-cols-[1fr_320px]">
+      <div>
+        <span className="mb-3 block font-mono text-xs uppercase tracking-[0.2em] text-brand-yellow/80">
+          {format(new Date(project.startDate), "MMM yyyy")} –{" "}
+          {project.endDate
+            ? format(new Date(project.endDate), "MMM yyyy")
+            : "Present"}
+        </span>
+        <h1 className="text-4xl font-black uppercase tracking-tight sm:text-5xl">
+          {project.title}
+        </h1>
+        <h2 className="mt-2 text-xl font-light text-brand-white/60 md:text-2xl">
+          {project.position}
+        </h2>
+
+        <div className="my-8 h-px w-full bg-brand-white/10"></div>
+
+        <section id="description">
+          <p className="leading-relaxed text-brand-white/70">{project.desc}</p>
+
+          {project.jobDescs && project.jobDescs.length > 0 && (
+            <div className="mt-10">
+              <h3 className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-brand-white/40">
+                Job Description
+              </h3>
+              <ul className="list-disc space-y-1.5 pl-4 text-brand-white/70">
+                {project.jobDescs.map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
+              </ul>
+            </div>
           )}
-          {props.liveUrl && (
-            <a
-              data-aos="fade-left"
-              data-aos-duration="2500"
-              data-aos-delay={props.sourceCode ? "400" : "0"}
-              href={props.liveUrl}
-              target="_blank"
-              className="sosmed md:!w-14"
-            >
-              <Globe weight="bold" className="!text-2xl sosmed-icon" />
-            </a>
+        </section>
+      </div>
+
+      <aside className="lg:sticky lg:top-28 lg:self-start">
+        <div className="space-y-8 rounded-2xl border border-brand-white/10 p-6">
+          {(project.sourceCode || project.liveUrl) && (
+            <div>
+              <h3 className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-brand-white/40">
+                Links
+              </h3>
+              <div className="flex gap-3">
+                {project.sourceCode && (
+                  <a
+                    data-aos="fade-up"
+                    data-aos-duration="2500"
+                    href={project.sourceCode}
+                    target="_blank"
+                    className="grid h-12 w-12 place-items-center rounded-full border border-brand-white/15 text-brand-white/70 transition-all hover:border-brand-yellow hover:text-brand-yellow"
+                  >
+                    <GithubLogo weight="bold" size={20} />
+                  </a>
+                )}
+                {project.liveUrl && (
+                  <a
+                    data-aos="fade-left"
+                    data-aos-duration="2500"
+                    data-aos-delay={project.sourceCode ? "400" : "0"}
+                    href={project.liveUrl}
+                    target="_blank"
+                    className="grid h-12 w-12 place-items-center rounded-full border border-brand-white/15 text-brand-white/70 transition-all hover:border-brand-yellow hover:text-brand-yellow"
+                  >
+                    <Globe weight="bold" size={20} />
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
+
+          {project.techStacks && project.techStacks.length > 0 && (
+            <div>
+              <h3 className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-brand-white/40">
+                Tech Stack
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {project.techStacks.map((item, index) => (
+                  <a
+                    key={index}
+                    data-aos="fade-up"
+                    data-aos-duration="2500"
+                    data-aos-delay={index * 200}
+                    className="grid aspect-square w-14 place-items-center rounded-xl border border-brand-white/10 bg-brand-grey/40 p-2 transition-colors hover:border-brand-yellow/40"
+                  >
+                    {item.image ? (
+                      <img src={item.image} className="max-w-[32px]" />
+                    ) : (
+                      <span className="line-clamp-2 text-center text-[10px] text-brand-white/70">
+                        {item.name}
+                      </span>
+                    )}
+                  </a>
+                ))}
+              </div>
+            </div>
           )}
         </div>
-      </section>
-      <hr className="my-4 block w-full h-[2px] border-0 bg-brand-yellow" />
-      <section id="description">
-        <p>{props.desc}</p>
-        <div className="mt-4">
-          <h2 className="text-2xl">Job Description</h2>
-          <ul className="px-4 list-disc list-outside">
-            {props.jobDescs?.map((item, index) => {
-              return <li key={index}>{item}</li>;
-            })}
-          </ul>
-        </div>
-        <div className="mt-4">
-          <h2 className="mb-1 text-2xl">Tech Stack</h2>
-          <div className="flex gap-2">
-            {props.techStacks?.map((item, index) => {
-              return (
-                <a
-                  data-aos="fade-up"
-                  data-aos-duration="2500"
-                  data-aos-delay={index * 400}
-                  key={index}
-                  className="grid w-16 aspect-square p-2 border rounded-md place-items-center bg-brand-grey border-brand-yellow"
-                >
-                  {item.image ? (
-                    <img src={item.image} className="max-w-[40px]" />
-                  ) : (
-                    <span className="text-xs line-clamp-2 text-center">
-                      {item.name}
-                    </span>
-                  )}
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      </aside>
     </div>
   );
 };

@@ -78,39 +78,54 @@ export function AddProjectModal() {
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)} variant="default">
-        Add Project
-      </Button>
+      <div className="mb-6 flex items-center justify-between">
+        <div>
+          <span className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-brand-yellow/80">
+            Admin
+          </span>
+          <h1 className="text-2xl font-black uppercase tracking-tight sm:text-3xl">
+            Projects
+          </h1>
+        </div>
+        <Button
+          onClick={() => setIsOpen(true)}
+          className="rounded-full bg-brand-yellow px-5 font-semibold text-brand-blue transition-opacity hover:bg-brand-yellow hover:opacity-90"
+        >
+          Add Project
+        </Button>
+      </div>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in duration-200">
-          <div className="bg-[#1a222c] w-full max-w-lg rounded-md border border-stroke shadow-lg flex flex-col max-h-[90vh]">
-            <div className="flex justify-between items-center p-6 border-b border-stroke">
-              <h2 className="text-xl font-bold text-white">Add New Project</h2>
+        <div className="fixed inset-0 z-50 flex animate-in items-center justify-center bg-black/60 p-4 fade-in duration-200">
+          <div className="flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl border border-brand-white/10 bg-brand-blue shadow-2xl">
+            <div className="flex items-center justify-between border-b border-brand-white/10 p-6">
+              <h2 className="text-xl font-bold">Add New Project</h2>
               <button
                 onClick={() => setIsOpen(false)}
-                className="text-gray-400 hover:text-white transition-colors"
+                className="text-brand-white/50 transition-colors hover:text-brand-yellow"
               >
-                <X className="w-5 h-5" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="p-6 overflow-y-auto">
+            <div className="overflow-y-auto p-6">
               <Form {...form}>
                 <form
                   onSubmit={form.handleSubmit(onSubmit)}
-                  className="space-y-6"
+                  className="space-y-5"
                 >
                   <FormField
                     control={form.control}
                     name="title"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Title</FormLabel>
+                        <FormLabel className="text-xs font-medium uppercase tracking-[0.15em] text-brand-white/50">
+                          Title
+                        </FormLabel>
                         <FormControl>
                           <Input
                             placeholder="Masukkan nama proyek"
-                            className="text-white bg-transparent focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
+                            className="rounded-lg border-brand-white/15 bg-transparent text-brand-white placeholder:text-brand-white/30 focus-visible:ring-1 focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
                             {...field}
                           />
                         </FormControl>
@@ -124,11 +139,13 @@ export function AddProjectModal() {
                     name="position"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Position</FormLabel>
+                        <FormLabel className="text-xs font-medium uppercase tracking-[0.15em] text-brand-white/50">
+                          Position
+                        </FormLabel>
                         <FormControl>
                           <Input
                             placeholder="Masukkan posisi anda di proyek ini"
-                            className="text-white bg-transparent focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
+                            className="rounded-lg border-brand-white/15 bg-transparent text-brand-white placeholder:text-brand-white/30 focus-visible:ring-1 focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
                             {...field}
                           />
                         </FormControl>
@@ -143,15 +160,17 @@ export function AddProjectModal() {
                       name="startDate"
                       render={({ field }) => (
                         <FormItem className="w-1/2">
-                          <FormLabel>Start Date</FormLabel>
+                          <FormLabel className="text-xs font-medium uppercase tracking-[0.15em] text-brand-white/50">
+                            Start Date
+                          </FormLabel>
                           <Popover>
                             <PopoverTrigger asChild>
                               <FormControl>
                                 <Button
-                                  variant={"default"}
+                                  variant={"outline"}
                                   className={cn(
-                                    "w-full pl-3 text-left font-normal",
-                                    !field.value && "text-gray-700",
+                                    "w-full justify-start rounded-lg border-brand-white/15 bg-transparent pl-3 text-left font-normal text-brand-white hover:bg-brand-white/5",
+                                    !field.value && "text-brand-white/40",
                                   )}
                                 >
                                   {field.value ? (
@@ -164,12 +183,12 @@ export function AddProjectModal() {
                               </FormControl>
                             </PopoverTrigger>
                             <PopoverContent
-                              className="w-auto p-0 z-[60]"
+                              className="w-auto rounded-xl border border-brand-white/10 bg-brand-blue p-0 z-[60]"
                               align="start"
                             >
                               <Calendar
                                 mode="single"
-                                selected={field.value}
+                                selected={field.value ?? undefined}
                                 onSelect={field.onChange}
                                 initialFocus
                               />
@@ -185,15 +204,17 @@ export function AddProjectModal() {
                       name="endDate"
                       render={({ field }) => (
                         <FormItem className="w-1/2">
-                          <FormLabel>End Date</FormLabel>
+                          <FormLabel className="text-xs font-medium uppercase tracking-[0.15em] text-brand-white/50">
+                            End Date
+                          </FormLabel>
                           <Popover>
                             <PopoverTrigger asChild>
                               <FormControl>
                                 <Button
-                                  variant={"default"}
+                                  variant={"outline"}
                                   className={cn(
-                                    "w-full pl-3 text-left font-normal",
-                                    !field.value && "text-gray-700",
+                                    "w-full justify-start rounded-lg border-brand-white/15 bg-transparent pl-3 text-left font-normal text-brand-white hover:bg-brand-white/5",
+                                    !field.value && "text-brand-white/40",
                                   )}
                                 >
                                   {field.value ? (
@@ -206,7 +227,7 @@ export function AddProjectModal() {
                               </FormControl>
                             </PopoverTrigger>
                             <PopoverContent
-                              className="w-auto p-0 z-[60]"
+                              className="w-auto rounded-xl border border-brand-white/10 bg-brand-blue p-0 z-[60]"
                               align="start"
                             >
                               <Calendar
@@ -223,19 +244,19 @@ export function AddProjectModal() {
                     />
                   </div>
 
-                  <div className="pt-4 flex justify-end gap-3">
+                  <div className="flex justify-end gap-3 pt-4">
                     <Button
                       type="button"
                       variant="outline"
                       onClick={() => setIsOpen(false)}
-                      className="border-stroke bg-transparent hover:bg-brand-grey text-white"
+                      className="rounded-full border-brand-white/15 bg-transparent text-brand-white hover:bg-brand-white/5"
                     >
                       Cancel
                     </Button>
                     <Button
                       type="submit"
-                      variant="default"
                       disabled={createMutation.isPending}
+                      className="rounded-full bg-brand-yellow font-semibold text-brand-blue hover:bg-brand-yellow hover:opacity-90"
                     >
                       {createMutation.isPending
                         ? "Creating..."

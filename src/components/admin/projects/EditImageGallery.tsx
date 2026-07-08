@@ -68,12 +68,14 @@ export function EditImageGallery({
   };
 
   return (
-    <div className="mb-4 p-6 border border-stroke rounded-sm bg-[#1a222c]">
-      <div className="flex justify-between items-center mb-6">
+    <div className="mb-4 rounded-2xl border border-brand-white/10 p-6">
+      <div className="mb-6 flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-white">Project Images</h3>
-          <p className="text-sm text-gray-400">
-            Manage Images. Changes will be saved when you submit the form.
+          <h3 className="text-lg font-semibold text-brand-white">
+            Project Images
+          </h3>
+          <p className="text-sm text-brand-white/50">
+            Manage images. Changes will be saved when you submit the form.
           </p>
         </div>
         <div>
@@ -87,12 +89,12 @@ export function EditImageGallery({
           />
           <Button
             type="button"
-            variant="default"
+            variant="outline"
             size="sm"
             onClick={() => fileInputRef.current?.click()}
-            className="flex items-center gap-2"
+            className="flex items-center gap-2 rounded-full border-brand-white/15 bg-transparent text-brand-white hover:border-brand-yellow hover:text-brand-yellow hover:bg-transparent"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="h-4 w-4" />
             Add Images
           </Button>
         </div>
@@ -101,7 +103,7 @@ export function EditImageGallery({
       <div className="flex flex-wrap gap-4">
         {(!currentImages || currentImages.length === 0) &&
           newFiles.length === 0 && (
-            <p className="text-gray-400 text-sm italic py-4 w-full text-center">
+            <p className="w-full py-4 text-center text-sm italic text-brand-white/40">
               No images uploaded yet.
             </p>
           )}
@@ -110,44 +112,44 @@ export function EditImageGallery({
         {currentImages?.map((img, idx) => (
           <div
             key={img.id}
-            className="group relative w-48 h-32 rounded-md overflow-hidden bg-black/40 border border-stroke flex-shrink-0"
+            className="group relative h-32 w-48 flex-shrink-0 overflow-hidden rounded-xl border border-brand-white/10 bg-brand-grey/60"
           >
             <img
               src={img.url}
               alt="Project"
-              className="w-full h-full object-cover"
+              className="h-full w-full object-cover"
             />
 
-            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-2">
+            <div className="absolute inset-0 flex flex-col justify-between bg-brand-blue/70 p-2 opacity-0 transition-opacity group-hover:opacity-100">
               <div className="flex justify-end">
                 <button
                   type="button"
                   onClick={() => deleteExistingImage(img.id)}
-                  className="bg-red-500 hover:bg-red-600 text-white p-1.5 rounded-full transition-colors"
+                  className="grid h-7 w-7 place-items-center rounded-full border border-red-500/40 text-red-300 transition-colors hover:bg-red-500/10 hover:text-red-200"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="flex justify-between items-center">
+              <div className="flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => moveImage(idx, "left")}
                   disabled={idx === 0}
-                  className="bg-brand-grey hover:bg-white hover:text-black text-white p-1.5 rounded-full transition-colors disabled:opacity-30 disabled:hover:bg-brand-grey disabled:hover:text-white"
+                  className="grid h-7 w-7 place-items-center rounded-full border border-brand-white/15 text-brand-white/70 transition-colors hover:border-brand-yellow hover:text-brand-yellow disabled:opacity-30 disabled:hover:border-brand-white/15 disabled:hover:text-brand-white/70"
                 >
-                  <ArrowLeft className="w-4 h-4" />
+                  <ArrowLeft className="h-4 w-4" />
                 </button>
-                <div className="bg-black/50 px-2 py-0.5 rounded text-xs text-white">
+                <div className="rounded-full border border-brand-white/10 bg-brand-blue/80 px-2 py-0.5 font-mono text-xs text-brand-white/70">
                   {idx + 1}
                 </div>
                 <button
                   type="button"
                   onClick={() => moveImage(idx, "right")}
                   disabled={idx === currentImages.length - 1}
-                  className="bg-brand-grey hover:bg-white hover:text-black text-white p-1.5 rounded-full transition-colors disabled:opacity-30 disabled:hover:bg-brand-grey disabled:hover:text-white"
+                  className="grid h-7 w-7 place-items-center rounded-full border border-brand-white/15 text-brand-white/70 transition-colors hover:border-brand-yellow hover:text-brand-yellow disabled:opacity-30 disabled:hover:border-brand-white/15 disabled:hover:text-brand-white/70"
                 >
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
             </div>
@@ -158,25 +160,25 @@ export function EditImageGallery({
         {newFiles.map((file, idx) => (
           <div
             key={`new-${idx}`}
-            className="group relative w-48 h-32 rounded-md overflow-hidden bg-brand-yellow/20 border-2 border-brand-yellow flex-shrink-0"
+            className="group relative h-32 w-48 flex-shrink-0 overflow-hidden rounded-xl border border-brand-yellow/40 bg-brand-yellow/10"
           >
             <img
               src={URL.createObjectURL(file)}
               alt="New upload"
-              className="w-full h-full object-cover opacity-70"
+              className="h-full w-full object-cover opacity-70"
             />
-            <div className="absolute top-2 left-2 bg-brand-yellow text-black text-[10px] font-bold px-2 py-0.5 rounded-sm">
-              NEW
+            <div className="absolute left-2 top-2 rounded-full bg-brand-yellow px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-blue">
+              New
             </div>
 
-            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-2">
+            <div className="absolute inset-0 flex flex-col justify-between bg-brand-blue/70 p-2 opacity-0 transition-opacity group-hover:opacity-100">
               <div className="flex justify-end">
                 <button
                   type="button"
                   onClick={() => deleteNewFile(idx)}
-                  className="bg-red-500 hover:bg-red-600 text-white p-1.5 rounded-full transition-colors"
+                  className="grid h-7 w-7 place-items-center rounded-full border border-red-500/40 text-red-300 transition-colors hover:bg-red-500/10 hover:text-red-200"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="h-4 w-4" />
                 </button>
               </div>
             </div>

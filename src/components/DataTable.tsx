@@ -60,17 +60,23 @@ export function DataTable<TData, TValue>({
           onChange={(event) =>
             table.getColumn("title")?.setFilterValue(event.target.value)
           }
-          className="w-full text-black"
+          className="w-full max-w-sm rounded-lg border-brand-white/15 bg-transparent text-brand-white placeholder:text-brand-white/30 focus-visible:ring-1 focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
         />
       </div>
-      <div className="border rounded-md border-brand-yellow">
+      <div className="overflow-hidden rounded-2xl border border-brand-white/10">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
+              <TableRow
+                key={headerGroup.id}
+                className="border-brand-white/10 hover:bg-transparent"
+              >
                 {headerGroup.headers.map((header) => {
                   return (
-                    <TableHead className="font-bold text-white" key={header.id}>
+                    <TableHead
+                      className="text-xs font-medium uppercase tracking-[0.15em] text-brand-white/50"
+                      key={header.id}
+                    >
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -89,9 +95,10 @@ export function DataTable<TData, TValue>({
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
+                  className="border-brand-white/10 hover:bg-brand-white/5"
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} className="text-brand-white/80">
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext(),
@@ -101,10 +108,10 @@ export function DataTable<TData, TValue>({
                 </TableRow>
               ))
             ) : (
-              <TableRow>
+              <TableRow className="border-brand-white/10">
                 <TableCell
                   colSpan={columns.length}
-                  className="h-24 text-center"
+                  className="h-24 text-center text-brand-white/50"
                 >
                   No results.
                 </TableCell>
@@ -113,9 +120,11 @@ export function DataTable<TData, TValue>({
           </TableBody>
         </Table>
       </div>
-      <div className="flex items-center justify-end py-4 space-x-2">
+      <div className="flex items-center justify-end space-x-2 py-4">
         <Button
-          className={!table.getCanPreviousPage() ? `hidden` : ""}
+          className={`rounded-full border-brand-white/15 bg-transparent text-brand-white hover:bg-brand-white/5 ${
+            !table.getCanPreviousPage() ? "hidden" : ""
+          }`}
           variant="outline"
           size="sm"
           onClick={() => table.previousPage()}
@@ -123,7 +132,9 @@ export function DataTable<TData, TValue>({
           Previous
         </Button>
         <Button
-          className={!table.getCanNextPage() ? `hidden` : ""}
+          className={`rounded-full border-brand-white/15 bg-transparent text-brand-white hover:bg-brand-white/5 ${
+            !table.getCanNextPage() ? "hidden" : ""
+          }`}
           variant="outline"
           size="sm"
           onClick={() => table.nextPage()}

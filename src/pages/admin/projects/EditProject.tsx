@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -42,7 +42,6 @@ import {
   EditImageGallery,
   ImageGalleryState,
 } from "@/components/admin/projects/EditImageGallery";
-import { useRef } from "react";
 import { useGetTechStack } from "@/hooks/queries/tech-stack/useGetTechStack";
 import { TechStack } from "@/types/project";
 
@@ -81,6 +80,11 @@ const formSchema = z.object({
 });
 
 type Portfolio = z.infer<typeof formSchema>;
+
+const fieldClass =
+  "rounded-lg border-brand-white/15 bg-transparent text-brand-white placeholder:text-brand-white/30 focus-visible:ring-1 focus-visible:ring-brand-yellow focus-visible:ring-offset-0";
+const labelClass =
+  "text-xs font-medium uppercase tracking-[0.15em] text-brand-white/50";
 
 function EditProject() {
   const navigate = useNavigate();
@@ -230,27 +234,46 @@ function EditProject() {
     });
   }
 
-  if (isFetching) return <div className="p-10">Loading project data...</div>;
+  if (isFetching) {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center bg-brand-blue text-brand-white">
+        <span className="text-xs font-medium uppercase tracking-[0.2em] text-brand-white/50">
+          Loading project data...
+        </span>
+      </div>
+    );
+  }
 
   return (
-    <div className="mx-auto max-w-screen-2xl p-4 md:p-6 2xl:p-10">
+    <div className="mx-auto max-w-screen-2xl bg-brand-blue p-4 text-brand-white md:p-6 2xl:p-10">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="text-2xl font-bold">Edit Project</h2>
+        <div>
+          <span className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-brand-yellow/80">
+            Admin
+          </span>
+          <h1 className="text-2xl font-black uppercase tracking-tight sm:text-3xl">
+            Edit Project
+          </h1>
+        </div>
 
         <nav>
-          <ol className="flex items-center gap-2">
+          <ol className="flex items-center gap-2 text-sm">
             <li>
-              <Link className="font-medium" to="/admin">
-                Dashboard /
+              <Link
+                className="text-brand-white/50 transition-colors hover:text-brand-yellow"
+                to="/admin"
+              >
+                Dashboard
               </Link>
             </li>
-            <li className="font-medium text-primary">Edit Project</li>
+            <li className="text-brand-white/30">/</li>
+            <li className="text-brand-yellow">Edit Project</li>
           </ol>
         </nav>
       </div>
 
       <div className="flex flex-col gap-9">
-        <div className="rounded-sm border border-stroke bg-brand-grey shadow-default">
+        <div className="rounded-2xl border border-brand-white/10">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <div className="p-6">
@@ -259,12 +282,12 @@ function EditProject() {
                     control={form.control}
                     name="title"
                     render={({ field }) => (
-                      <FormItem className="w-3/4">
-                        <FormLabel>Title</FormLabel>
+                      <FormItem className="xl:w-3/4">
+                        <FormLabel className={labelClass}>Title</FormLabel>
                         <FormControl>
                           <Input
                             placeholder="Masukkan nama proyek"
-                            className="text-white bg-transparent focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
+                            className={fieldClass}
                             {...field}
                           />
                         </FormControl>
@@ -277,16 +300,16 @@ function EditProject() {
                     control={form.control}
                     name="startDate"
                     render={({ field }) => (
-                      <FormItem className="w-1/3">
-                        <FormLabel>Start Date</FormLabel>
+                      <FormItem className="xl:w-1/3">
+                        <FormLabel className={labelClass}>Start Date</FormLabel>
                         <Popover>
                           <PopoverTrigger asChild>
                             <FormControl>
                               <Button
-                                variant={"default"}
+                                variant={"outline"}
                                 className={cn(
-                                  "w-full pl-3 text-left font-normal",
-                                  !field.value && "text-gray-700",
+                                  "w-full justify-start rounded-lg border-brand-white/15 bg-transparent pl-3 text-left font-normal text-brand-white hover:bg-brand-white/5",
+                                  !field.value && "text-brand-white/40",
                                 )}
                               >
                                 {field.value ? (
@@ -298,7 +321,10 @@ function EditProject() {
                               </Button>
                             </FormControl>
                           </PopoverTrigger>
-                          <PopoverContent className="w-auto p-0" align="start">
+                          <PopoverContent
+                            className="w-auto rounded-xl border border-brand-white/10 bg-brand-blue p-0"
+                            align="start"
+                          >
                             <Calendar
                               mode="single"
                               selected={field.value}
@@ -318,12 +344,12 @@ function EditProject() {
                     control={form.control}
                     name="position"
                     render={({ field }) => (
-                      <FormItem className="w-3/4">
-                        <FormLabel>Position</FormLabel>
+                      <FormItem className="xl:w-3/4">
+                        <FormLabel className={labelClass}>Position</FormLabel>
                         <FormControl>
                           <Input
                             placeholder="Masukkan posisi anda di proyek ini"
-                            className="text-white bg-transparent focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
+                            className={fieldClass}
                             {...field}
                           />
                         </FormControl>
@@ -336,16 +362,16 @@ function EditProject() {
                     control={form.control}
                     name="endDate"
                     render={({ field }) => (
-                      <FormItem className="w-1/3">
-                        <FormLabel>End Date</FormLabel>
+                      <FormItem className="xl:w-1/3">
+                        <FormLabel className={labelClass}>End Date</FormLabel>
                         <Popover>
                           <PopoverTrigger asChild>
                             <FormControl>
                               <Button
-                                variant={"default"}
+                                variant={"outline"}
                                 className={cn(
-                                  "w-full pl-3 text-left font-normal",
-                                  !field.value && "text-gray-700",
+                                  "w-full justify-start rounded-lg border-brand-white/15 bg-transparent pl-3 text-left font-normal text-brand-white hover:bg-brand-white/5",
+                                  !field.value && "text-brand-white/40",
                                 )}
                               >
                                 {field.value ? (
@@ -357,7 +383,10 @@ function EditProject() {
                               </Button>
                             </FormControl>
                           </PopoverTrigger>
-                          <PopoverContent className="w-auto p-0" align="start">
+                          <PopoverContent
+                            className="w-auto rounded-xl border border-brand-white/10 bg-brand-blue p-0"
+                            align="start"
+                          >
                             <Calendar
                               mode="single"
                               selected={field.value ?? undefined}
@@ -378,12 +407,14 @@ function EditProject() {
                     name="desc"
                     render={({ field }) => (
                       <FormItem className="mb-4">
-                        <FormLabel>Description</FormLabel>
+                        <FormLabel className={labelClass}>
+                          Description
+                        </FormLabel>
                         <FormControl>
                           <Textarea
                             id="desc"
                             placeholder="Jelaskan tentang proyek ini"
-                            className="text-white bg-transparent focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
+                            className={fieldClass}
                             {...field}
                           />
                         </FormControl>
@@ -392,11 +423,13 @@ function EditProject() {
                     )}
                   />
 
-                  <div className="flex flex-col gap-3">
-                    <FormLabel>Job Description</FormLabel>
+                  <div className="mb-4 flex flex-col gap-3">
+                    <FormLabel className={labelClass}>
+                      Job Description
+                    </FormLabel>
                     {jobDescFields.fields?.map((item, index) => {
                       return (
-                        <div key={item.id} className="flex items-stretch">
+                        <div key={item.id} className="flex items-stretch gap-0">
                           <div className="w-full">
                             <FormField
                               control={form.control}
@@ -406,7 +439,7 @@ function EditProject() {
                                   <FormControl>
                                     <Textarea
                                       placeholder="Sebutkan dengan titik koma sebagai pemisah (ex: mengerjakan ...;bertanggung jawab ...)"
-                                      className={`text-white bg-transparent focus-visible:ring-brand-yellow focus-visible:ring-offset-0 ${index > 0 && "rounded-r-none"}`}
+                                      className={`${fieldClass} ${index > 0 ? "rounded-r-none" : ""}`}
                                       {...field}
                                     />
                                   </FormControl>
@@ -419,12 +452,11 @@ function EditProject() {
                           {index > 0 && (
                             <Button
                               type="button"
-                              size="custom"
                               onClick={() => jobDescFields.remove(index)}
                               variant="outline"
-                              className="border-red-500 rounded-l-none px-6"
+                              className="rounded-l-none border-red-500/30 px-6 text-red-300 hover:bg-red-500/10 hover:text-red-200"
                             >
-                              -
+                              −
                             </Button>
                           )}
                         </div>
@@ -433,10 +465,10 @@ function EditProject() {
                     <Button
                       type="button"
                       onClick={() => jobDescFields.append({ desc: "" })}
-                      variant="default"
-                      className="self-end px-6 py-2 h-fit"
+                      variant="outline"
+                      className="h-fit self-end rounded-full border-brand-white/15 bg-transparent px-6 py-2 text-brand-white hover:border-brand-yellow hover:text-brand-yellow hover:bg-transparent"
                     >
-                      +
+                      + Add
                     </Button>
                   </div>
 
@@ -455,11 +487,13 @@ function EditProject() {
                       name="sourceCode"
                       render={({ field }) => (
                         <FormItem className="w-full">
-                          <FormLabel>Link Github</FormLabel>
+                          <FormLabel className={labelClass}>
+                            Link Github
+                          </FormLabel>
                           <FormControl>
                             <Input
                               placeholder="Masukkan link github proyek"
-                              className="text-white bg-transparent focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
+                              className={fieldClass}
                               {...field}
                             />
                           </FormControl>
@@ -473,11 +507,13 @@ function EditProject() {
                       name="liveUrl"
                       render={({ field }) => (
                         <FormItem className="w-full">
-                          <FormLabel>Link Website</FormLabel>
+                          <FormLabel className={labelClass}>
+                            Link Website
+                          </FormLabel>
                           <FormControl>
                             <Input
                               placeholder="Masukkan link deploy website"
-                              className="text-white bg-transparent focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
+                              className={fieldClass}
                               {...field}
                             />
                           </FormControl>
@@ -488,7 +524,7 @@ function EditProject() {
                   </div>
 
                   <div className="flex flex-col gap-4">
-                    <FormLabel>Tech Stack</FormLabel>
+                    <FormLabel className={labelClass}>Tech Stack</FormLabel>
                     {techStackFields.fields?.map((item, index) => {
                       return (
                         <div key={item.id} className="flex">
@@ -503,12 +539,16 @@ function EditProject() {
                                 >
                                   <FormControl>
                                     <SelectTrigger
-                                      className={`text-white bg-transparent ring-0 ring-offset-0 focus:ring-offset-1 focus:ring-brand-yellow h-full w-full ${index > 0 && "rounded-r-none border-r-0"}`}
+                                      className={`h-full w-full rounded-lg border-brand-white/15 bg-transparent text-brand-white ring-0 ring-offset-0 focus:ring-1 focus:ring-brand-yellow focus:ring-offset-0 ${
+                                        index > 0
+                                          ? "rounded-r-none border-r-0"
+                                          : ""
+                                      }`}
                                     >
                                       <SelectValue placeholder="Pilih teknologi yang digunakan" />
                                     </SelectTrigger>
                                   </FormControl>
-                                  <SelectContent className="capitalize">
+                                  <SelectContent className="border-brand-white/10 bg-brand-blue capitalize text-brand-white">
                                     {techStackData?.map((item) => (
                                       <SelectItem
                                         key={item.id}
@@ -529,9 +569,9 @@ function EditProject() {
                               type="button"
                               onClick={() => techStackFields.remove(index)}
                               variant="outline"
-                              className="border-red-500 rounded-l-none"
+                              className="rounded-l-none border-red-500/30 text-red-300 hover:bg-red-500/10 hover:text-red-200"
                             >
-                              -
+                              −
                             </Button>
                           )}
                         </div>
@@ -540,21 +580,20 @@ function EditProject() {
                     <Button
                       type="button"
                       onClick={() => techStackFields.append({ id: "0" })}
-                      variant="default"
-                      className="self-end px-6 py-2 h-fit"
+                      variant="outline"
+                      className="h-fit self-end rounded-full border-brand-white/15 bg-transparent px-6 py-2 text-brand-white hover:border-brand-yellow hover:text-brand-yellow hover:bg-transparent"
                     >
-                      +
+                      + Add
                     </Button>
                   </div>
                 </>
 
                 <Button
                   type="submit"
-                  variant="default"
-                  className="w-full py-6 mt-8"
                   disabled={updateMutation.isPending}
+                  className="mt-8 w-full rounded-full bg-brand-yellow py-6 font-semibold text-brand-blue transition-opacity hover:bg-brand-yellow hover:opacity-90 disabled:opacity-50"
                 >
-                  Save
+                  {updateMutation.isPending ? "Saving..." : "Save"}
                 </Button>
               </div>
             </form>

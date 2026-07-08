@@ -23,7 +23,7 @@ const ScrollToTop = () => {
 
 function App() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="min-h-screen bg-brand-blue text-brand-white">
       <ScrollToTop />
       <Nav />
       <Outlet />

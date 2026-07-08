@@ -30,6 +30,11 @@ type Props = {
   techStack?: TechStack;
 };
 
+const fieldClass =
+  "rounded-lg border-brand-white/15 bg-transparent text-brand-white placeholder:text-brand-white/30 focus-visible:ring-1 focus-visible:ring-brand-yellow focus-visible:ring-offset-0";
+const labelClass =
+  "text-xs font-medium uppercase tracking-[0.15em] text-brand-white/50";
+
 export function AddTechStackModal({ techStack }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const queryClient = useQueryClient();
@@ -99,28 +104,32 @@ export function AddTechStackModal({ techStack }: Props) {
     <>
       {techStack ? (
         <Button
-          variant="link"
-          size="icon"
+          variant="ghost"
           onClick={() => setIsOpen(true)}
-          className="text-white"
+          className="w-fit self-start rounded-full px-5 text-sm font-medium tracking-[0.1em] text-brand-white/70 hover:bg-brand-white/5 hover:text-brand-yellow sm:self-auto"
         >
           Edit
         </Button>
       ) : (
-        <Button onClick={() => setIsOpen(true)}>Add Tech Stack</Button>
+        <Button
+          onClick={() => setIsOpen(true)}
+          className="w-fit self-start rounded-full bg-brand-yellow px-5 font-semibold text-brand-blue hover:bg-brand-yellow hover:opacity-90 sm:self-auto"
+        >
+          Add Tech Stack
+        </Button>
       )}
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in duration-200">
-          <div className="flex max-h-[90vh] w-full max-w-lg flex-col rounded-md border border-stroke bg-[#1a222c] shadow-lg">
-            <div className="flex items-center justify-between border-b border-stroke p-6">
-              <h2 className="text-xl font-bold text-white">
+        <div className="fixed inset-0 z-50 flex animate-in items-center justify-center bg-black/60 p-4 fade-in duration-200">
+          <div className="flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl border border-brand-white/10 bg-brand-blue shadow-2xl">
+            <div className="flex items-center justify-between border-b border-brand-white/10 p-6">
+              <h2 className="text-xl font-bold">
                 {isEdit ? "Edit Tech Stack" : "Add New Tech Stack"}
               </h2>
 
               <button
                 onClick={() => setIsOpen(false)}
-                className="text-gray-400 transition-colors hover:text-white"
+                className="text-brand-white/50 transition-colors hover:text-brand-yellow"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -138,7 +147,7 @@ export function AddTechStackModal({ techStack }: Props) {
                       name="image"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Image</FormLabel>
+                          <FormLabel className={labelClass}>Image</FormLabel>
 
                           <FormControl>
                             <ImagePicker
@@ -158,12 +167,12 @@ export function AddTechStackModal({ techStack }: Props) {
                       name="name"
                       render={({ field }) => (
                         <FormItem className="w-full">
-                          <FormLabel>Name</FormLabel>
+                          <FormLabel className={labelClass}>Name</FormLabel>
 
                           <FormControl>
                             <Input
                               placeholder="React"
-                              className="bg-transparent text-white focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
+                              className={fieldClass}
                               {...field}
                             />
                           </FormControl>
@@ -179,12 +188,16 @@ export function AddTechStackModal({ techStack }: Props) {
                       type="button"
                       variant="outline"
                       onClick={() => setIsOpen(false)}
-                      className="border-stroke bg-transparent text-white hover:bg-brand-grey"
+                      className="rounded-full border-brand-white/15 bg-transparent text-brand-white hover:bg-brand-white/5"
                     >
                       Cancel
                     </Button>
 
-                    <Button type="submit" disabled={mutation.isPending}>
+                    <Button
+                      type="submit"
+                      disabled={mutation.isPending}
+                      className="rounded-full bg-brand-yellow font-semibold text-brand-blue hover:bg-brand-yellow hover:opacity-90"
+                    >
                       {mutation.isPending ? "Creating..." : "Save Tech Stack"}
                     </Button>
                   </div>

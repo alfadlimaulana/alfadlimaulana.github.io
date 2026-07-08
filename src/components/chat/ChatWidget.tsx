@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Bot, Send, X } from "lucide-react";
-import { useMutation } from "@tanstack/react-query";
 import { Message, streamChat } from "@/lib/chat.api";
 import ReactMarkdown from "react-markdown";
 import { useImmer } from "use-immer";
@@ -48,10 +47,12 @@ export default function ChatWidget() {
           draft[draft.length - 1].content += chunk;
         });
       });
-    } catch {
+    } catch (e) {
       updateMessages((draft) => {
         draft[draft.length - 1].content =
-          "Sorry, I'm having trouble understanding you. Please try again.";
+          e instanceof Error
+            ? e.message
+            : "Something went wrong. Please try again.";
       });
     } finally {
       setIsStreaming(false);
@@ -63,17 +64,19 @@ export default function ChatWidget() {
       {/* Floating Button */}
       <button
         onClick={() => setOpen((prev) => !prev)}
-        className="border border-brand-yellow fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-black text-white shadow-xl transition hover:scale-105"
+        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand-yellow text-brand-blue shadow-xl transition-all hover:scale-105"
       >
-        {open ? <X size={24} /> : <Bot size={24} />}
+        {open ? <X size={22} /> : <Bot size={22} />}
       </button>
 
       {/* Chat Window */}
       {open && (
-        <div className="fixed bottom-24 right-6 z-50 flex h-[550px] w-[380px] flex-col overflow-hidden rounded-2xl border-brand-yellow border bg-brand-blue shadow-2xl">
-          {/* Header */}
-          <div className="border-brand-yellow border-b px-4 py-3">
-            <h2 className="font-semibold">Alfadli's Assistant</h2>
+        <div className="fixed bottom-24 right-6 z-50 flex h-[550px] w-[380px] flex-col overflow-hidden rounded-2xl border border-brand-white/10 bg-brand-blue shadow-2xl">
+          {/* Header — yellow band, matching the recurring color-block motif */}
+          <div className="border-b border-brand-blue/10 bg-brand-yellow px-4 py-4">
+            <h2 className="text-sm font-bold uppercase tracking-wide text-brand-blue">
+              Alfadli's Assistant
+            </h2>
           </div>
 
           {/* Messages */}
@@ -86,8 +89,10 @@ export default function ChatWidget() {
                 }`}
               >
                 <div
-                  className={`whitespace-pre-wrap max-w-[80%] rounded-2xl px-4 py-2 text-sm text-white ${
-                    message.role === "user" ? "bg-black" : "bg-brand-grey"
+                  className={`whitespace-pre-wrap max-w-[80%] rounded-2xl px-4 py-2 text-sm ${
+                    message.role === "user"
+                      ? "bg-brand-yellow text-brand-blue"
+                      : "border border-brand-white/10 bg-brand-grey/60 text-brand-white/90"
                   }`}
                 >
                   {message.role === "assistant" &&
@@ -140,7 +145,7 @@ export default function ChatWidget() {
                         a: ({ href, children }) => (
                           <a
                             href={href}
-                            className="text-blue-400 underline"
+                            className="text-brand-yellow underline"
                             target="_blank"
                             rel="noreferrer"
                           >
@@ -149,19 +154,19 @@ export default function ChatWidget() {
                         ),
 
                         code: ({ children }) => (
-                          <code className="rounded bg-black/30 px-1 py-0.5 font-mono text-sm">
+                          <code className="rounded bg-brand-blue/30 px-1 py-0.5 font-mono text-sm">
                             {children}
                           </code>
                         ),
 
                         pre: ({ children }) => (
-                          <pre className="my-2 overflow-x-auto rounded-lg bg-black/30 p-3">
+                          <pre className="my-2 overflow-x-auto rounded-lg bg-brand-blue/30 p-3">
                             {children}
                           </pre>
                         ),
 
                         blockquote: ({ children }) => (
-                          <blockquote className="my-2 border-l-4 border-gray-500 pl-4 italic">
+                          <blockquote className="my-2 border-l-4 border-brand-yellow/40 pl-4 italic">
                             {children}
                           </blockquote>
                         ),
@@ -176,10 +181,10 @@ export default function ChatWidget() {
           </div>
 
           {/* Input */}
-          <div className="border-brand-yellow border-t p-3">
+          <div className="border-t border-brand-white/10 p-3">
             <div className="flex gap-2">
               <input
-                className="text-black flex-1 rounded-lg border-brand-yellow border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-black"
+                className="flex-1 rounded-full border border-brand-white/15 bg-transparent px-4 py-2 text-sm text-brand-white outline-none placeholder:text-brand-white/40 focus:ring-1 focus:ring-brand-yellow"
                 placeholder="Ask me something..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -192,9 +197,9 @@ export default function ChatWidget() {
 
               <button
                 onClick={sendMessage}
-                className="rounded-lg bg-black px-4 text-white transition hover:bg-neutral-800"
+                className="grid h-9 w-9 place-items-center rounded-full bg-brand-yellow text-brand-blue transition hover:opacity-90"
               >
-                <Send size={18} />
+                <Send size={16} />
               </button>
             </div>
           </div>

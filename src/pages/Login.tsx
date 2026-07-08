@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { Link } from "react-router-dom";
 import {
   Form,
   FormControl,
@@ -39,82 +40,93 @@ function Login() {
   }
 
   return (
-    <main className="grow flex items-center">
-      <div className="mx-auto max-w-screen-lg w-full p-4 md:p-6 2xl:p-10">
-        <div className="rounded-lg border-2 border-brand-yellow bg-brand-blue shadow-default">
-          <div className="flex flex-wrap divide-x-2 py-6">
-            <div className="hidden w-full xl:grid xl:w-1/2 place-items-center">
-              <img src="img/illustration/login.svg" className="w-60" alt="" />
-            </div>
-            <div className="w-full xl:w-1/2 grid place-items-center px-6">
-              <div className="w-full p-4 sm:p-12.5 xl:p-17.5">
-                <h2 className="mb-3 text-2xl font-bold text-center text-brand-yellow xl:text-4xl">
-                  Sign In
-                </h2>
+    <main className="flex min-h-screen items-center justify-center bg-brand-blue px-6 py-16 text-brand-white">
+      <div className="w-full max-w-md">
+        <Link
+          to="/"
+          className="mb-8 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-brand-white/50 transition-colors hover:text-brand-yellow"
+        >
+          ← Back Home
+        </Link>
 
-                {error?.message && (
-                  <Alert variant="destructive" className="mb-4 flex">
-                    <AlertCircle className="h-4 w-4" />
-                    <AlertTitle className="font-bold">Error</AlertTitle>
-                    <AlertDescription className="!pl-4">
-                      {error?.message}
-                    </AlertDescription>
-                  </Alert>
-                )}
+        <div className="rounded-2xl border border-brand-white/10 p-8 sm:p-10">
+          <span className="mb-3 block text-xs font-medium uppercase tracking-[0.25em] text-brand-yellow/80">
+            Admin Access
+          </span>
+          <h1 className="text-4xl font-black uppercase tracking-tight">
+            Sign In
+          </h1>
+          <p className="mt-2 text-sm text-brand-white/50">
+            Enter your credentials to continue.
+          </p>
 
-                <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)}>
-                    <FormField
-                      control={form.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Email</FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="Masukkan email"
-                              className="text-white bg-transparent focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage>
-                            {error?.validation?.username}
-                          </FormMessage>
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="password"
-                      render={({ field }) => (
-                        <FormItem className="mt-2">
-                          <FormLabel>Password</FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="Masukkan password"
-                              type="password"
-                              className="text-white bg-transparent focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage>
-                            {error?.validation?.password}
-                          </FormMessage>
-                        </FormItem>
-                      )}
-                    />
-                    <Button
-                      type="submit"
-                      className="mt-6 ml-auto w-full block font-bold"
-                      disabled={loading}
-                    >
-                      Submit
-                    </Button>
-                  </form>
-                </Form>
+          <div className="my-8 h-px w-full bg-brand-white/10"></div>
+
+          {error?.message && (
+            <Alert
+              variant="destructive"
+              className="mb-6 flex items-start gap-2 rounded-xl border-red-500/30 bg-red-500/10 text-red-200"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <div>
+                <AlertTitle className="font-semibold">Error</AlertTitle>
+                <AlertDescription className="text-red-200/80">
+                  {error?.message}
+                </AlertDescription>
               </div>
-            </div>
-          </div>
+            </Alert>
+          )}
+
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs font-medium uppercase tracking-[0.15em] text-brand-white/50">
+                      Email
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="you@example.com"
+                        className="rounded-lg border-brand-white/15 bg-transparent text-brand-white placeholder:text-brand-white/30 focus-visible:ring-1 focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage>{error?.validation?.username}</FormMessage>
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs font-medium uppercase tracking-[0.15em] text-brand-white/50">
+                      Password
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="••••••••"
+                        type="password"
+                        className="rounded-lg border-brand-white/15 bg-transparent text-brand-white placeholder:text-brand-white/30 focus-visible:ring-1 focus-visible:ring-brand-yellow focus-visible:ring-offset-0"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage>{error?.validation?.password}</FormMessage>
+                  </FormItem>
+                )}
+              />
+              <Button
+                type="submit"
+                disabled={loading}
+                className="mt-2 block w-full rounded-full bg-brand-yellow h-12 font-semibold text-brand-blue transition-opacity hover:bg-brand-yellow hover:opacity-90 disabled:opacity-50"
+              >
+                {loading ? "Signing In..." : "Sign In"}
+              </Button>
+            </form>
+          </Form>
         </div>
       </div>
     </main>
