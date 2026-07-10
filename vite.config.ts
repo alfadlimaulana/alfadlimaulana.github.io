@@ -8,6 +8,12 @@ export default defineConfig({
   base: "/",
   server: {
     proxy: {
+      "/api/chat": {
+        target: "http://localhost:8080", // Your backend
+        // target: "https://alfadli.profl.id",
+        changeOrigin: true,
+        secure: false,
+      },
       "/api": {
         target: "http://localhost:3000", // Your backend
         // target: "https://alfadli.profl.id",

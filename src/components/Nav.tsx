@@ -4,13 +4,22 @@ import {
   InstagramLogo,
   LinkedinLogo,
 } from "@phosphor-icons/react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
 
 const Nav = () => {
   const [navOpen, setnavOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const navLinks = [
     { number: "01", label: "About", to: "/#hero" },
@@ -21,7 +30,7 @@ const Nav = () => {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-5 sm:px-10">
+      <header className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-5 sm:px-10 transition-all duration-300 ${isScrolled ? "bg-[#0a192f]/80 backdrop-blur-md shadow-sm py-4" : "bg-transparent"}`}>
         <HashLink to="/#hero" className="text-sm font-bold tracking-tight">
           AS
         </HashLink>

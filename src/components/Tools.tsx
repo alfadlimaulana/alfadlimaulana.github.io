@@ -20,26 +20,13 @@ function Tools() {
           aria-label="My Favorite Images"
           options={{
             type: "loop",
-            perPage: 1,
+            autoWidth: true,
             perMove: 1,
-            gap: "12px",
-            padding: "0%",
+            gap: "24px",
             arrows: false,
             pagination: false,
             autoplay: true,
             interval: 2000,
-            mediaQuery: "min",
-            breakpoints: {
-              640: {
-                perPage: 3,
-              },
-              1024: {
-                perPage: 5,
-              },
-              1280: {
-                perPage: 6,
-              },
-            },
           }}
         >
           {techStack?.map((techStack, index) => {

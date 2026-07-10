@@ -99,18 +99,19 @@ const Experiences = () => {
                           {edu.startDate} - {edu.endDate}
                         </span>
                         <h4 className="text-xl font-semibold sm:text-2xl">
-                          {edu.degree}
+                          {edu.position}
                         </h4>
                         <span className="font-light text-brand-white/50">
-                          {edu.school}
+                          {edu.company}
                         </span>
                       </div>
                     </AccordionTrigger>
                     <AccordionContent className="pb-6">
-                      <p className="text-brand-white/60">
-                        {edu.degree} Degree in {edu.major}, {edu.ipk}/
-                        {edu.maxIpk}
-                      </p>
+                      <ul className="list-disc space-y-1.5 pl-4 text-brand-white/60">
+                        {edu.jobDesc.map((desc) => {
+                          return <li>{desc}</li>;
+                        })}
+                      </ul>
                     </AccordionContent>
                   </AccordionItem>
                 );
