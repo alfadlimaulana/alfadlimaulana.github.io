@@ -16,7 +16,7 @@ function AdminLayout() {
     );
   }
 
-  if (!data) return <Navigate to="/login" replace />;
+  if (!data) return <Navigate to="/admin/login" replace />;
 
   return (
     <div className="flex h-screen overflow-hidden bg-brand-blue text-brand-white">
